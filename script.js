@@ -7,7 +7,7 @@ const services = [
     description:
       "Uma pergunta objetiva com leitura clara sobre energia atual, conselho e tendência dos próximos passos.",
     duration: "20 min",
-    delivery: "Vídeo gravado",
+    delivery: "Áudio gravado",
     price: 97,
     featured: false,
   },
@@ -19,7 +19,7 @@ const services = [
     description:
       "Leitura completa para amor, trabalho ou decisão importante, com bloqueios, oportunidades e orientação.",
     duration: "60 min",
-    delivery: "Vídeo gravado",
+    delivery: "Áudio gravado",
     price: 177,
     featured: true,
   },
@@ -31,7 +31,7 @@ const services = [
     description:
       "Acesso aos registros para investigar padrões repetidos, contratos energéticos, dons e aprendizados atuais.",
     duration: "75 min",
-    delivery: "Vídeo gravado",
+    delivery: "Áudio gravado",
     price: 247,
     featured: true,
   },
@@ -43,7 +43,7 @@ const services = [
     description:
       "Leitura focada em relações, acordos espirituais, ciclos familiares e caminhos de liberação consciente.",
     duration: "70 min",
-    delivery: "Vídeo gravado",
+    delivery: "Áudio gravado",
     price: 222,
     featured: false,
   },
@@ -55,7 +55,7 @@ const services = [
     description:
       "Mesa para equilibrar campo energético, limpar interferências e fortalecer intenções de prosperidade e bem-estar.",
     duration: "48h de trabalho",
-    delivery: "Vídeo gravado",
+    delivery: "Áudio gravado",
     price: 197,
     featured: false,
   },
@@ -67,7 +67,7 @@ const services = [
     description:
       "Harmonização energética de ambientes, negócios ou locais de trabalho com foco em fluidez e proteção.",
     duration: "72h de trabalho",
-    delivery: "Vídeo gravado",
+    delivery: "Áudio gravado",
     price: 277,
     featured: false,
   },
@@ -82,7 +82,7 @@ const subscriptionPlans = [
     featured: false,
     description: "Porta de entrada coletiva para quem quer orientação toda semana.",
     benefits: [
-      "Leitura coletiva semanal gravada em vídeo",
+      "Leitura coletiva semanal gravada em áudio",
       "Carta do dia automática todos os dias",
       "Mesa radiônica coletiva 1x por mês",
       "Stories exclusivos nos Melhores Amigos do Instagram",
@@ -97,7 +97,7 @@ const subscriptionPlans = [
     description: "Para quem quer o coletivo mais uma leitura só sua todo mês.",
     benefits: [
       "Tudo do Círculo de Lemúria",
-      "1 tiragem individual gravada em vídeo (1 pergunta)",
+      "1 tiragem individual gravada em áudio (1 pergunta)",
       "1 pergunta extra por texto no mês",
       "Envio pelo direct do Instagram",
     ],
@@ -126,7 +126,7 @@ const subscriptionPlans = [
     description: "Acompanhamento profundo com akáshicos e mesa radiônica todo mês.",
     benefits: [
       "Tudo do Premium",
-      "1 leitura akáshica mensal gravada em vídeo",
+      "1 leitura akáshica mensal gravada em áudio",
       "Mesa radiônica de harmonização mensal",
       "Direct prioritário: até 3 perguntas por semana, em dias úteis",
     ],
@@ -798,7 +798,7 @@ function init() {
       "Olá, quero finalizar meu pedido no Oráculo de Lemúria.",
       "",
       `Nome: ${data.get("nome")}`,
-      `Instagram para receber o vídeo: ${data.get("instagram")}`,
+      `Instagram para receber o áudio: ${data.get("instagram")}`,
       `E-mail: ${data.get("email")}`,
       `Forma de entrega: ${data.get("entrega")}`,
       `Urgência: ${data.get("urgencia")}`,
