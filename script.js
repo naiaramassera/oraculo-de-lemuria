@@ -85,7 +85,7 @@ const subscriptionPlans = [
       "Leitura coletiva semanal gravada em vídeo",
       "Carta do dia automática todos os dias",
       "Mesa radiônica coletiva 1x por mês",
-      "Grupo fechado no WhatsApp",
+      "Stories exclusivos nos Melhores Amigos do Instagram",
     ],
   },
   {
@@ -99,7 +99,7 @@ const subscriptionPlans = [
       "Tudo do Círculo de Lemúria",
       "1 tiragem individual gravada em vídeo (1 pergunta)",
       "1 pergunta extra por texto no mês",
-      "Envio por WhatsApp ou e-mail",
+      "Envio pelo direct do Instagram",
     ],
   },
   {
@@ -128,7 +128,7 @@ const subscriptionPlans = [
       "Tudo do Premium",
       "1 leitura akáshica mensal gravada em vídeo",
       "Mesa radiônica de harmonização mensal",
-      "WhatsApp direto: até 3 perguntas por semana, em dias úteis",
+      "Direct prioritário: até 3 perguntas por semana, em dias úteis",
     ],
   },
 ];
@@ -210,7 +210,8 @@ const tarotDeck = [
 
 const siteConfig = {
   instagramHandle: "oraculosdelemuria",
-  whatsappNumber: "5531993031068",
+  // Todo o contato e a entrega acontecem pelo direct do Instagram.
+  whatsappNumber: "",
   marketplaceUrl: "",
   directCheckoutUrl: "",
 };
@@ -342,9 +343,7 @@ function renderSubscriptions() {
           </div>
           <div class="subscription-actions">
             ${
-              planWhatsappUrl(plan)
-                ? `<a class="add-button" href="${planWhatsappUrl(plan)}" target="_blank" rel="noopener">Assinar pelo WhatsApp</a>`
-                : ""
+              `<a class="add-button" href="${instagramDirectUrl()}" target="_blank" rel="noopener" data-copy-text="${escapeAttr(planDirectMessage(plan))}">Assinar pelo direct</a>`
             }
             <button class="link-button" type="button" data-plan="${plan.id}">Prefiro preencher um formulário</button>
           </div>
@@ -356,14 +355,28 @@ function renderSubscriptions() {
 
 // Caminho de um clique: quem vem de anuncio nao deveria precisar de um
 // formulario de 8 campos para assinar um plano de R$ 27.
-function planWhatsappUrl(plan) {
-  if (!siteConfig.whatsappNumber) return "";
-  const message = [
+function instagramDirectUrl() {
+  return `https://ig.me/m/${siteConfig.instagramHandle}`;
+}
+
+function escapeAttr(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// O direct do Instagram nao aceita texto pronto no link: o texto vai para a
+// area de transferencia no clique, e a pessoa so cola na conversa.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest("[data-copy-text]");
+  if (!link || !navigator.clipboard) return;
+  navigator.clipboard.writeText(link.dataset.copyText).catch(() => {});
+});
+
+function planDirectMessage(plan) {
+  return [
     `Olá! Quero assinar o plano ${plan.name} (${currency.format(plan.price)}/mês) do Oráculo de Lemúria.`,
     "",
     "Pode me explicar como funciona o pagamento?",
   ].join("\n");
-  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 function selectPlan(id) {
@@ -507,12 +520,7 @@ function renderGuideResult() {
     <div class="guide-actions">
       <button type="button" data-guide-add="${service.id}">Adicionar ao pedido</button>
       <button type="button" data-guide-copy>Copiar mensagem</button>
-      ${
-        whatsappUrl
-          ? `<a href="${whatsappUrl}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>`
-          : `<span class="disabled-action">WhatsApp oficial em configuração</span>`
-      }
-      <a href="${instagramUrl}" target="_blank" rel="noopener">Abrir Instagram</a>
+      <a href="${instagramUrl}" target="_blank" rel="noopener" data-copy-text="${escapeAttr(message)}">Copiar e enviar no direct</a>
       <button type="button" data-guide-restart>Refazer guia</button>
     </div>
   `;
@@ -670,7 +678,7 @@ function renderOracleReading(question, spread, tone, theme) {
     <p>${reading.closing}</p>
     <div class="oracle-actions">
       <button type="button" data-oracle-copy>Copiar leitura</button>
-      ${whatsappUrl ? `<a href="${whatsappUrl}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>` : ""}
+      <a href="${instagramDirectUrl()}" target="_blank" rel="noopener" data-copy-text="${escapeAttr(plainText)}">Copiar e enviar no direct</a>
     </div>
     <textarea class="oracle-summary" readonly>${plainText}</textarea>
   `;
@@ -790,7 +798,7 @@ function init() {
       "Olá, quero finalizar meu pedido no Oráculo de Lemúria.",
       "",
       `Nome: ${data.get("nome")}`,
-      `WhatsApp para receber o vídeo: ${data.get("whatsapp")}`,
+      `Instagram para receber o vídeo: ${data.get("instagram")}`,
       `E-mail: ${data.get("email")}`,
       `Forma de entrega: ${data.get("entrega")}`,
       `Urgência: ${data.get("urgencia")}`,
@@ -818,16 +826,11 @@ function init() {
 
     resultMessage.hidden = false;
     resultMessage.innerHTML = `
-      <strong>Pedido pronto.</strong> Copie o resumo abaixo e envie pelo canal escolhido.
+      <strong>Pedido pronto.</strong> Ao clicar, o resumo é copiado: é só colar na conversa do direct.
       <textarea class="order-summary" readonly>${plainMessage}</textarea>
       <div class="result-actions">
         <button class="copy-order" type="button" data-copy-order>Copiar pedido</button>
-        ${
-          whatsappUrl
-            ? `<a href="${whatsappUrl}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>`
-            : `<span class="disabled-action">WhatsApp oficial em configuração</span>`
-        }
-        <a href="${instagramUrl}" target="_blank" rel="noopener">Abrir Instagram</a>
+        <a href="${instagramUrl}" target="_blank" rel="noopener" data-copy-text="${escapeAttr(plainMessage)}">Copiar e enviar no direct</a>
         ${marketplaceUrl ? `<a href="${marketplaceUrl}" target="_blank" rel="noopener">Comprar no Mercado Livre</a>` : ""}
         ${directCheckoutUrl ? `<a href="${directCheckoutUrl}" target="_blank" rel="noopener">Finalizar no site</a>` : ""}
       </div>
