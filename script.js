@@ -801,7 +801,6 @@ function init() {
       `Instagram para receber o áudio: ${data.get("instagram")}`,
       `E-mail: ${data.get("email")}`,
       `Forma de entrega: ${data.get("entrega")}`,
-      `Urgência: ${data.get("urgencia")}`,
       `Pagamento preferido: ${data.get("pagamento")}`,
       `Assinatura: ${subscription}`,
       "",
@@ -826,7 +825,7 @@ function init() {
 
     resultMessage.hidden = false;
     resultMessage.innerHTML = `
-      <strong>Pedido pronto.</strong> Ao clicar, o resumo é copiado: é só colar na conversa do direct.
+      <strong>Pedido pronto.</strong> Ao clicar, o resumo é copiado: é só colar na conversa do direct. Depois do pagamento, marcamos juntas o melhor dia para a sua leitura.
       <textarea class="order-summary" readonly>${plainMessage}</textarea>
       <div class="result-actions">
         <button class="copy-order" type="button" data-copy-order>Copiar pedido</button>
